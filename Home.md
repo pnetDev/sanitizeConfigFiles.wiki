@@ -1,4 +1,4 @@
-This collection of scripts will find duplicate configuration files.
+**This collection of scripts will find duplicate configuration files**.
 
 The user needs to supply the config file string and the path to the config files.
 EG:
@@ -52,7 +52,7 @@ find . -name '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/RouterOS/d
 
 The Python script named sanitizeBackupsSysArgsVerbose.py gives a verbose output and is useful for debugging. It's self explanatory.
 
-SAMPLE OUTPUT VERBOSE VERSION:
+**SAMPLE OUTPUT VERBOSE VERSION:**
 
 `# ./sanitizeBackupsSysArgsVerbose.py /pnetBackup/tftpboot/CMTSs/today/  mish2- `
 
