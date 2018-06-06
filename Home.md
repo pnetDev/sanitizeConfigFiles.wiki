@@ -2,9 +2,11 @@ This collection of scripts will find duplicate configuration files.
 
 The user needs to supply the config file string and the path to the config files.
 EG:
+
 `./sanitizeBackupsSysArgs.py /pnetBackup/tftpboot/Routers/current/ CCR1-`
 
 The script will then generate a list of config files which match the string CCR1- using this command in listFilesOldestFirst.sh
+
 `ls /pnetBackup/tftpboot/Routers/current/ CCR1-*`
 
 This list of files is then read into the Python list named 'fileNameList'
