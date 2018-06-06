@@ -1,4 +1,32 @@
-**This collection of scripts will find duplicate configuration files**.
+**This collection of scripts will find duplicate configuration files**
+The output is a list of files. No files are deleted or moved.
+
+The user needs to supply the path to the config files and a searcable filename string.
+EG:
+#./sanitizeBackupsSysArgs.py /pnetBackup/tftpboot/Routers/current/ CCR1-
+
+
+**Script Descriptions:**
+
+listFilesOldestFirst.sh      lists the files based on the user input.
+prepareConfigFiles.sh        removes lines from config files which cause false results
+sanitizeBackupsSysArgs.py    The main script which is executed.
+sanitizeBackupsSysArgsQuiet.py  Only duplicate files are shown.
+sanitizeBackupsSysArgsVerbose.py Verbose output each step is logged.
+
+These are test files.
+Test10.txt
+Test1.txt
+Test2.txt
+Test3.txt
+Test4.txt
+Test5.txt
+Test6.txt
+Test7.txt
+Test8.txt
+Test9.txt
+
+
 
 The user needs to supply the config file string and the path to the config files.
 EG:
