@@ -2,10 +2,10 @@ This collection of scripts will find duplicate configuration files.
 
 The user needs to supply the config file string and the path to the config files.
 EG:
-./sanitizeBackupsSysArgs.py /pnetBackup/tftpboot/Routers/current/ CCR1-
+`./sanitizeBackupsSysArgs.py /pnetBackup/tftpboot/Routers/current/ CCR1-`
 
 The script will then generate a list of config files which match the string CCR1- using this command in listFilesOldestFirst.sh
-ls /pnetBackup/tftpboot/Routers/current/ CCR1-*
+`ls /pnetBackup/tftpboot/Routers/current/ CCR1-*`
 
 This list of files is then read into the Python list named 'fileNameList'
 The logic is as follows:
@@ -15,6 +15,7 @@ The logic is as follows:
 
 If no difference is found:
    fileNameList[1] is added to the list 'flagDelete'
+
 if a difference is found
    fileNameList[0] is added to the list 'flagPreserve'
    fileNameList[1] now becomes the file other files are compared with.
@@ -26,6 +27,8 @@ Config file backups contain timestamps and other information which will give fal
 
 prepareConfigFiles.sh - run this is the directory where the config files are saved. Or manually enter the commands.
 The contents of the script is:
+
+
 `clear
 echo "" ; echo ""
 echo "CAUTION: you are about to altar config files stored in your PWD. Usually this causes no harm."
