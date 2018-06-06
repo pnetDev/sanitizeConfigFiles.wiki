@@ -30,8 +30,8 @@ Config file backups contain timestamps and other information which will give fal
 prepareConfigFiles.sh - run this is the directory where the config files are saved. Or manually enter the commands.
 The contents of the script is:
 
-
-`clear
+`
+clear
 echo "" ; echo ""
 echo "CAUTION: you are about to altar config files stored in your PWD. Usually this causes no harm."
 echo "Press anykey to continue if you know what you are doing."
@@ -49,7 +49,8 @@ find . -name  '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/NVRAM/d' 
 find . -name '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/clock-period/d' "$0"; touch -d "$t" "$0"' {} \;
 
 #CCR1
-find . -name '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/RouterOS/d' "$0"; touch -d "$t" "$0"' {} \;`
+find . -name '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/RouterOS/d' "$0"; touch -d "$t" "$0"' {} \;
+`
 
 The Python script named sanitizeBackupsSysArgsVerbose.py gives a verbose output and is useful for debugging. It's self explanitory.
 
