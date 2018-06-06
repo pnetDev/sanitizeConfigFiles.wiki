@@ -3,11 +3,11 @@ This collection of scripts will find duplicate configuration files.
 The user needs to supply the config file string and the path to the config files.
 EG:
 
-`./sanitizeBackupsSysArgs.py /pnetBackup/tftpboot/Routers/current/ CCR1-`
+`#./sanitizeBackupsSysArgs.py /pnetBackup/tftpboot/Routers/current/ CCR1-`
 
 The script will then generate a list of config files which match the string CCR1- using this command in listFilesOldestFirst.sh
 
-`ls /pnetBackup/tftpboot/Routers/current/ CCR1-*`
+`#ls /pnetBackup/tftpboot/Routers/current/ CCR1-*`
 
 This list of files is then read into the Python list named 'fileNameList'
 The logic is as follows:
@@ -30,8 +30,7 @@ Config file backups contain timestamps and other information which will give fal
 prepareConfigFiles.sh - run this is the directory where the config files are saved. Or manually enter the commands.
 The contents of the script is:
 
-`
-clear
+< clear
 echo "" ; echo ""
 echo "CAUTION: you are about to altar config files stored in your PWD. Usually this causes no harm."
 echo "Press anykey to continue if you know what you are doing."
@@ -50,12 +49,12 @@ find . -name '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/clock-peri
 
 #CCR1
 find . -name '*.cfg' -exec bash -c 't=$(stat -c %y "$0"); sed -i -e '/RouterOS/d' "$0"; touch -d "$t" "$0"' {} \;
-`
+>
 
-The Python script named sanitizeBackupsSysArgsVerbose.py gives a verbose output and is useful for debugging. It's self explanitory.
+The Python script named sanitizeBackupsSysArgsVerbose.py gives a verbose output and is useful for debugging. It's self explanatory.
 
 SAMPLE OUTPUT VERBOSE VERSION:
-[root@pnet2nd-BACKUP-1TB findDuplicateConfigs]# ./sanitizeBackupsSysArgsVerbose.py /pnetBackup/tftpboot/CMTSs/today/  mish2-
+`# ./sanitizeBackupsSysArgsVerbose.py /pnetBackup/tftpboot/CMTSs/today/  mish2- `
 
 This is the file list to process
 --------------------------------
